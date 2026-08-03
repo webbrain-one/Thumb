@@ -84,13 +84,13 @@ class Thumb{
     
     
         $thumb_h=$height; # 固定背景画布的高度
-        $height=$img_h/($img_w/$width); # 图片等比例缩放后的高度=原图的高度÷(原图的宽度÷背景画布固定宽带)
+        $height=(int)($img_h/($img_w/$width)); # 图片等比例缩放后的高度=原图的高度÷(原图的宽度÷背景画布固定宽带)
     
         # 创建新的背景画布
         if($height>=$thumb_h){
-            $thumb=imagecreatetruecolor($width,$thumb_h);
+            $thumb=imagecreatetruecolor((int)$width,(int)$thumb_h);
         }else{
-            $thumb=imagecreatetruecolor($width,$height);
+            $thumb=imagecreatetruecolor((int)$width,(int)$height);
             $thumb_h=$height;
         }
     
